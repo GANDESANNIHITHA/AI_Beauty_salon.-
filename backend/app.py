@@ -57,6 +57,11 @@ DASHBOARD = ROOT / "dashboard"
 
 app = Flask(__name__, static_folder=str(FRONTEND), static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 256 * 1024
+if os.environ.get("RENDER") or os.environ.get("TRUST_PROXY"):
+    # Hosted behind a proxy (Render sets RENDER=true): use the visitor's real IP
+    # for the login lockout and see that the site is served over HTTPS.
+    from werkzeug.middleware.proxy_fix import ProxyFix  # noqa: E402
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 app.register_blueprint(phone_bp)
 log = logging.getLogger("salon")
 
@@ -127,7 +132,8 @@ def current_user():
 def _start_session(user):
     token = db.create_session(user["id"], SESSION_SECONDS)
     res = jsonify(ok=True, user=user, home=home_for(user))
-    res.set_cookie(COOKIE, token, max_age=SESSION_SECONDS, httponly=True, samesite="Lax", path="/")
+    res.set_cookie(COOKIE, token, max_age=SESSION_SECONDS, httponly=True, samesite="Lax", path="/",
+                   secure=request.is_secure)
     return res
 
 

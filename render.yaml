@@ -1,0 +1,42 @@
+# Render Blueprint: in Render, choose New > Blueprint and pick this GitHub repo.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: applettek-beauty
+    runtime: python
+    plan: free
+    autoDeploy: true # redeploys on every push to main
+    buildCommand: pip install -r backend/requirements.txt
+    # One process with many threads: live dashboard updates, chat sessions and
+    # the login lockout are kept in memory, so they must share one process.
+    # --timeout 0 keeps the dashboard's live-update connections open.
+    startCommand: gunicorn backend.app:app --workers 1 --threads 16 --timeout 0 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/platform
+    envVars:
+      # The site is public, so the demo accounts get random passwords instead of
+      # the defaults in the code. Find them in Render: your service > Environment.
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: OWNER_PASSWORD
+        generateValue: true
+      - key: DEMO_OWNER_PASSWORD
+        generateValue: true
+      - key: DEMO_CUSTOMER_PASSWORD
+        generateValue: true
+      - key: GEOCODER_USER_AGENT
+        value: ApplettekBeautyBooking/1.0 (render)
+      # Optional keys: add them later in Render (Environment tab) if you use them:
+      # GEMINI_API_KEY, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER,
+      # SALON_STAFF_PHONE, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_TEMPLATE
+
+    # The free plan has no permanent storage: the SQLite database is rebuilt with
+    # sample data whenever the service restarts or redeploys. To keep real
+    # bookings and sign-ups, switch to a paid plan and uncomment this:
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and add this under envVars:
+    # - key: DATA_DIR
+    #   value: /var/data

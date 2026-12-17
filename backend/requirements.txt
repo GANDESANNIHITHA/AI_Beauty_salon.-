@@ -1,3 +1,5 @@
 flask>=3.0
 python-dotenv>=1.0
 requests>=2.31
+# Production web server used on Render (Linux). Locally, run: python backend/app.py
+gunicorn>=22.0; platform_system != "Windows"

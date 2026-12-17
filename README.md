@@ -149,6 +149,20 @@ python backend/test_receptionist.py
 
 Runs 23 full conversations against a throwaway database at several salons: booking, a slot taken mid-call, calendar offline, reschedule, cancel, failed verification, consultations, walk-ins, hours and parking, bridal party, complaint, transfer, price exception, side questions, and spa, barber, nail and bridal bookings.
 
+## Deploy on Render
+
+`render.yaml` describes the whole service, so Render can set it up from this GitHub repo.
+
+1. Sign in at [render.com](https://render.com) (signing up with GitHub is easiest).
+2. Choose **New > Blueprint**, connect GitHub, and pick this repository.
+3. Click **Apply**. Render installs `backend/requirements.txt` and starts the site with gunicorn.
+4. Open the `https://<name>.onrender.com` address it gives you.
+
+- **Logins:** on Render the demo accounts get random passwords, so the one-click demo logins are hidden. Find the passwords in your service's **Environment** tab (`ADMIN_PASSWORD`, `OWNER_PASSWORD`, `DEMO_OWNER_PASSWORD`, `DEMO_CUSTOMER_PASSWORD`); the emails are the same as locally.
+- **Optional keys:** add `GEMINI_API_KEY`, the Twilio keys or the WhatsApp keys in the **Environment** tab, then redeploy.
+- **Free plan limits:** the service sleeps after 15 minutes without visitors (the next visit takes about a minute to wake it), and it has no permanent storage, so the database goes back to the sample data after every restart or deploy. To keep real bookings, use a paid plan with a disk (see the comments in `render.yaml`).
+- Every push to `main` redeploys the site.
+
 ## Before going live
 
 - Change every demo password in `.env` (`OWNER_PASSWORD`, `DEMO_OWNER_PASSWORD`, `DEMO_CUSTOMER_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`), set `DEMO_MODE=off`, then use **Reset demo data** or delete `data/beauty.db` so the accounts are recreated. Better still, remove the sample salons and register real ones.
