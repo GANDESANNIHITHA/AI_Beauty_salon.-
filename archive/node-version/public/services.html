@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Pricing | Bella Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Bella<span> Salon</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">AI Receptionist</a>
+        <a href="services.html">Services &amp; Pricing</a>
+        <a href="chat.html">Chat with Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="book.html" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">SERVICES &amp; PRICING</p>
+        <h1>Our Service <span>Menu</span></h1>
+        <p>Prices are starting prices. Your stylist confirms the final price before they begin, based on your hair's length and thickness.</p>
+    </section>
+
+    <section class="section">
+        <div class="menu-grid" id="serviceMenu"><p class="muted">Loading our services…</p></div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <p class="eyebrow">OUR STYLISTS</p>
+        <h2>Who Does What</h2>
+        <div class="team-grid" id="team"></div>
+    </section>
+
+    <section class="section how-section" style="text-align:left">
+        <p class="eyebrow">SALON POLICIES</p>
+        <h2>Before Your Visit</h2>
+        <div class="policy-grid" style="margin-top:30px">
+            <div class="step"><h3>Changes &amp; cancellations</h3><p id="polCancel">We ask for 24 hours' notice to change or cancel.</p></div>
+            <div class="step"><h3>Walk-ins</h3><p id="polWalkin">We welcome walk-ins whenever a stylist is free.</p></div>
+            <div class="step"><h3>Consultations</h3><p>Balayage starts with a free 15-minute color consultation so we can plan your color and give you an exact price.</p></div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <p class="eyebrow">FOUND WHAT YOU NEED?</p>
+        <h2>Book Your Service Online.</h2>
+        <a href="book.html" class="button light-button">Book Now</a>
+    </section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const s = await Salon.load();
+        const who = (id) => s.stylists.filter((st) => st.services.includes(id)).map((st) => st.name);
+        document.getElementById("serviceMenu").innerHTML = s.services.map((x) => `
+            <article class="menu-item">
+                <h3>${Salon.escape(x.name)}</h3>
+                <div class="price"><small>${x.price.free ? "&nbsp;" : x.price.to ? "range" : "from"}</small>${Salon.priceLabel(x)}</div>
+                ${x.note ? `<p>${Salon.escape(x.note.charAt(0).toUpperCase() + x.note.slice(1))}.</p>` : ""}
+                <div class="tags">
+                    <span class="tag">${Salon.durationLabel(x.duration)}</span>
+                    ${x.consultationRequired ? '<span class="tag gold">Consultation required</span>' : ""}
+                    <span class="tag">With ${Salon.escape(who(x.id).join(", "))}</span>
+                </div>
+                <a class="book-link" href="book.html?service=${encodeURIComponent(x.id)}">Book this →</a>
+            </article>`).join("");
+        const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        document.getElementById("team").innerHTML = s.stylists.map((st) => `
+            <div class="team-card">
+                <div class="avatar" style="background:${Salon.escape(st.color)}">${Salon.escape(st.name[0])}</div>
+                <h3>${Salon.escape(st.name)}</h3>
+                <p>${Salon.escape(st.title)}</p>
+                <p style="margin-top:8px">${st.days.map((d) => DAYS[d]).join(" · ")}</p>
+                <p style="margin-top:6px">${st.services.map((id) => Salon.escape((s.services.find((x) => x.id === id) || {}).name || id)).join(", ")}</p>
+            </div>`).join("");
+        document.getElementById("polCancel").textContent = s.policies.cancellation;
+        document.getElementById("polWalkin").textContent = s.policies.walkIn;
+    } catch {
+        document.getElementById("serviceMenu").innerHTML = '<p class="notice err">We could not load the service menu. Please call us for prices.</p>';
+    }
+});
+</script>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Bella<span> Salon</span></a>
+            <p><a data-salon="address" href="contact.html">214 Maple Avenue, Springfield, IL 62704</a></p>
+            <p><a data-salon="phone" href="tel:5550102030">(555) 010-2030</a></p>
+        </div>
+        <div>
+            <h4>Hours</h4>
+            <p data-salon="hours">Monday 10 AM to 6 PM, Tuesday through Friday 9 AM to 7 PM, Saturday 9 AM to 6 PM, and closed on Sunday.</p>
+        </div>
+        <div>
+            <h4>Visit</h4>
+            <div class="links">
+                <a href="book.html">Book an appointment</a>
+                <a href="chat.html">Chat with our AI receptionist</a>
+                <a href="services.html">Services &amp; pricing</a>
+                <a href="contact.html">Contact us</a>
+                <a href="login.html">Owner login</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Bella Salon. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

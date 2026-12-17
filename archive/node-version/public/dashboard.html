@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | Bella Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="owner-body">
+
+<header class="owner-top">
+    <a href="#overview" class="logo">Bella<span> Salon</span></a>
+    <div class="right">
+        <span class="badge live" id="liveBadge">Live</span>
+        <a href="demo.html" class="btn" target="_blank">Place a test call</a>
+        <a href="index.html" class="btn" target="_blank">View website</a>
+        <span class="muted" id="ownerEmail"></span>
+        <button class="btn btn-dark" id="logoutBtn">Log out</button>
+    </div>
+</header>
+
+<div class="shell">
+    <nav class="side" id="side">
+        <div class="side-label">OWNER DASHBOARD</div>
+        <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#appointments" data-nav="appointments">Appointments</a>
+        <a href="#calls" data-nav="calls">Call history</a>
+        <a href="#summaries" data-nav="summaries">AI call summaries</a>
+        <a href="#customers" data-nav="customers">Customers</a>
+        <a href="#followups" data-nav="followups">Follow-ups <span class="count hidden" id="navFollowCount">0</span></a>
+        <a href="#analytics" data-nav="analytics">Booking analytics</a>
+        <hr>
+        <a href="#settings" data-nav="settings">Receptionist settings</a>
+    </nav>
+
+    <main>
+        <!-- ============ OVERVIEW ============ -->
+        <section class="view" data-view="overview">
+            <div class="view-head">
+                <div>
+                    <h1>Good <span id="greet">day</span></h1>
+                    <p id="receptionistState">Loading…</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat"><div class="label">Calls &amp; chats today</div><div class="value" id="sCalls">0</div><div class="sub" id="sCallsSub">&nbsp;</div></div>
+                <div class="stat"><div class="label">Booked by AI today</div><div class="value" id="sBooked">0</div><div class="sub" id="sBookedSub">&nbsp;</div></div>
+                <div class="stat"><div class="label">Appointments today</div><div class="value" id="sToday">0</div><div class="sub" id="sChangedSub">&nbsp;</div></div>
+                <div class="stat" id="sFollowCard"><div class="label">Pending follow-ups</div><div class="value" id="sFollow">0</div><div class="sub">requests for the team</div></div>
+            </div>
+            <div class="dash-grid even">
+                <section class="panel">
+                    <div class="panel-head"><h2>Today's appointments</h2><a href="#appointments" class="text-link">Manage →</a></div>
+                    <ul class="list" id="ovToday" style="max-height:420px"></ul>
+                </section>
+                <section class="panel">
+                    <div class="panel-head"><h2>Needs your attention</h2><a href="#followups" class="text-link">All follow-ups →</a></div>
+                    <ul class="list" id="ovFollow" style="max-height:200px"></ul>
+                    <div class="panel-head" style="margin-top:20px"><h2>Latest AI call summaries</h2><a href="#summaries" class="text-link">All →</a></div>
+                    <ul class="list" id="ovSummaries" style="max-height:220px"></ul>
+                </section>
+            </div>
+        </section>
+
+        <!-- ============ APPOINTMENTS ============ -->
+        <section class="view hidden" data-view="appointments">
+            <div class="view-head">
+                <div>
+                    <h1>Appointment management</h1>
+                    <p>The live salon calendar. Book, move or cancel appointments; customers can be texted about every change.</p>
+                </div>
+                <div class="toolbar">
+                    <div class="tabs" id="apptMode">
+                        <button class="tab active" data-mode="calendar">Calendar</button>
+                        <button class="tab" data-mode="list">List</button>
+                    </div>
+                    <button class="btn btn-gold" id="newApptBtn">+ New appointment</button>
+                </div>
+            </div>
+
+            <section class="panel" id="apptCalendar">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="calTitle">&nbsp;</h2>
+                        <div class="panel-sub" id="calSub" style="margin:0">&nbsp;</div>
+                    </div>
+                    <div class="date-nav">
+                        <button class="btn" id="prevDay" aria-label="Previous day">‹</button>
+                        <button class="btn" id="todayBtn">Today</button>
+                        <button class="btn" id="nextDay" aria-label="Next day">›</button>
+                        <input type="date" id="datePick" aria-label="Go to date">
+                    </div>
+                </div>
+                <div class="legend"><span class="l-ai">Booked by AI receptionist</span><span class="l-staff">Booked online or by staff</span><span class="muted">Click an appointment to manage it</span></div>
+                <div class="cal-scroll" id="calendar"></div>
+            </section>
+
+            <section class="panel hidden" id="apptList">
+                <div class="toolbar" style="margin-bottom:14px">
+                    <input type="search" id="apptSearch" placeholder="Search name, phone, service…" aria-label="Search appointments">
+                    <select id="apptRange" aria-label="When">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="today">Today</option>
+                        <option value="past">Past</option>
+                        <option value="all">All</option>
+                    </select>
+                    <select id="apptStatus" aria-label="Status">
+                        <option value="booked">Booked</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="">Any status</option>
+                    </select>
+                    <select id="apptSource" aria-label="Booked by">
+                        <option value="">Booked by anyone</option>
+                        <option value="ai-receptionist">AI receptionist</option>
+                        <option value="website">Website</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                    <span class="muted small" id="apptCount"></span>
+                </div>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead><tr><th>When</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Booked by</th><th>Status</th><th></th></tr></thead>
+                        <tbody id="apptRows"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============ CALL HISTORY ============ -->
+        <section class="view hidden" data-view="calls">
+            <div class="view-head">
+                <div>
+                    <h1>Incoming call history</h1>
+                    <p>Every phone call and website chat the AI receptionist answered. Click one to read the transcript.</p>
+                </div>
+                <div class="toolbar">
+                    <input type="search" id="callSearch" placeholder="Search caller or number…" aria-label="Search calls">
+                    <select id="callChannel" aria-label="Channel">
+                        <option value="">Phone &amp; chat</option>
+                        <option value="phone">Phone line</option>
+                        <option value="chat">Website chat</option>
+                        <option value="web">Test calls</option>
+                    </select>
+                    <select id="callOutcome" aria-label="Outcome">
+                        <option value="">Any outcome</option>
+                        <option value="booked">Booked</option>
+                        <option value="rescheduled">Rescheduled</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="followup">Follow-up</option>
+                        <option value="transferred">Transferred</option>
+                        <option value="answered questions">Answered questions</option>
+                        <option value="no action">No action</option>
+                    </select>
+                </div>
+            </div>
+            <div class="split">
+                <section class="panel">
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Time</th><th>Caller</th><th>Channel</th><th>Length</th><th>Outcome</th></tr></thead>
+                            <tbody id="callRows"></tbody>
+                        </table>
+                    </div>
+                    <p class="muted small" id="callCount" style="margin-top:10px"></p>
+                </section>
+                <section class="panel" id="callDetail"><div class="detail-empty">Select a call to see its summary and transcript.</div></section>
+            </div>
+        </section>
+
+        <!-- ============ AI CALL SUMMARIES ============ -->
+        <section class="view hidden" data-view="summaries">
+            <div class="view-head">
+                <div>
+                    <h1>AI call summaries</h1>
+                    <p>What each caller wanted and what the AI receptionist did about it, written at the end of every conversation.</p>
+                </div>
+                <div class="toolbar">
+                    <div class="tabs" id="sumFilter">
+                        <button class="tab active" data-f="">All</button>
+                        <button class="tab" data-f="action">Took action</button>
+                        <button class="tab" data-f="followup">Needs the team</button>
+                        <button class="tab" data-f="answered questions">Questions</button>
+                    </div>
+                </div>
+            </div>
+            <div class="summary-list" id="summaryList"></div>
+            <button class="btn" id="moreSummaries" style="justify-self:center">Show more</button>
+        </section>
+
+        <!-- ============ CUSTOMERS ============ -->
+        <section class="view hidden" data-view="customers">
+            <div class="view-head">
+                <div>
+                    <h1>Customer information</h1>
+                    <p>Everyone who booked, called, chatted or wrote in, matched by phone number.</p>
+                </div>
+                <div class="toolbar">
+                    <input type="search" id="custSearch" placeholder="Search name or number…" aria-label="Search customers">
+                    <select id="custSort" aria-label="Sort by">
+                        <option value="recent">Most recent</option>
+                        <option value="visits">Most visits</option>
+                        <option value="spend">Highest spend</option>
+                        <option value="name">Name</option>
+                    </select>
+                </div>
+            </div>
+            <div class="split">
+                <section class="panel">
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Customer</th><th>Visits</th><th>Next visit</th><th>Last visit</th><th>Est. spend</th></tr></thead>
+                            <tbody id="custRows"></tbody>
+                        </table>
+                    </div>
+                    <p class="muted small" id="custCount" style="margin-top:10px"></p>
+                </section>
+                <section class="panel" id="custDetail"><div class="detail-empty">Select a customer to see their visits, calls and requests.</div></section>
+            </div>
+        </section>
+
+        <!-- ============ FOLLOW-UPS ============ -->
+        <section class="view hidden" data-view="followups">
+            <div class="view-head">
+                <div>
+                    <h1>Pending follow-ups</h1>
+                    <p>Group bookings, complaints, price questions, callback requests and website messages, each with a summary.</p>
+                </div>
+                <div class="toolbar">
+                    <select id="followType" aria-label="Type">
+                        <option value="">All types</option>
+                    </select>
+                    <div class="tabs" id="followTabs">
+                        <button class="tab active" data-tab="open">Open</button>
+                        <button class="tab" data-tab="done">Done</button>
+                    </div>
+                </div>
+            </div>
+            <section class="panel"><ul class="list" id="followups" style="max-height:none"></ul></section>
+        </section>
+
+        <!-- ============ ANALYTICS ============ -->
+        <section class="view hidden" data-view="analytics">
+            <div class="view-head">
+                <div>
+                    <h1>Booking analytics</h1>
+                    <p>How bookings arrive and where the AI receptionist helps. Revenue uses each service's starting price.</p>
+                </div>
+                <div class="toolbar">
+                    <div class="tabs" id="rangeTabs">
+                        <button class="tab" data-days="7">7 days</button>
+                        <button class="tab active" data-days="14">14 days</button>
+                        <button class="tab" data-days="30">30 days</button>
+                    </div>
+                </div>
+            </div>
+            <div class="kpis" id="kpis"></div>
+            <section class="panel">
+                <div class="panel-head">
+                    <div><h2>Bookings made per day</h2><div class="panel-sub" style="margin:0">By who took the booking</div></div>
+                    <button class="btn" id="dailyTableBtn">Show as table</button>
+                </div>
+                <div class="chart-legend" id="dailyLegend"></div>
+                <div id="dailyChart"></div>
+                <div class="table-wrap hidden" id="dailyTable"></div>
+            </section>
+            <div class="chart-grid">
+                <section class="panel"><h2>Bookings by service</h2><p class="panel-sub">Bookings made in the period, not counting cancellations</p><div class="bars" id="bySvc"></div></section>
+                <section class="panel"><h2>Bookings by stylist</h2><p class="panel-sub">Bookings made in the period, not counting cancellations</p><div class="bars" id="bySty"></div></section>
+                <section class="panel"><h2>What calls and chats were about</h2><p class="panel-sub">Outcome of each conversation in the period</p><div class="bars" id="byOutcome"></div></section>
+                <section class="panel"><h2>Busiest appointment days</h2><p class="panel-sub">Appointments in the period, by weekday</p><div class="bars" id="byDow"></div></section>
+            </div>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section class="view hidden" data-view="settings">
+            <div class="view-head">
+                <div>
+                    <h1>Receptionist settings</h1>
+                    <p>Changes apply to the next call or chat.</p>
+                </div>
+            </div>
+            <section class="panel">
+                <div class="settings-grid">
+                    <div>
+                        <label class="title" for="greetingMode"><b>Phone greeting</b></label>
+                        <select id="greetingMode" style="width:100%;margin-top:6px">
+                            <option value="auto">Automatic (by opening hours)</option>
+                            <option value="busy">Busy hours: staff with clients</option>
+                            <option value="after_hours">After hours: salon closed</option>
+                        </select>
+                        <div class="help">Which greeting forwarded callers hear.</div>
+                    </div>
+                    <div>
+                        <label class="switch"><input type="checkbox" id="staffAvailable"><span class="track"></span><b>Staff free for transfers</b></label>
+                        <div class="help">On: callers who ask for a person, complain or book a group are transferred. Off: the AI takes a callback message.</div>
+                    </div>
+                    <div>
+                        <label class="switch"><input type="checkbox" id="calendarOnline"><span class="track"></span><b>Booking calendar online</b></label>
+                        <div class="help">Turn off to simulate an outage: online booking pauses and the AI collects callback requests instead.</div>
+                    </div>
+                    <div>
+                        <button class="btn" id="resetBtn">Reset demo data</button>
+                        <div class="help">Restores the sample calendar and history and clears new calls, texts and follow-ups.</div>
+                    </div>
+                </div>
+            </section>
+            <section class="panel">
+                <h2>Text messages</h2>
+                <p class="panel-sub" id="smsSub">Confirmations sent to customers.</p>
+                <ul class="list" id="sms" style="max-height:420px"></ul>
+            </section>
+        </section>
+    </main>
+</div>
+
+<!-- New / reschedule appointment -->
+<dialog class="modal" id="apptModal">
+    <form method="dialog" id="apptForm" novalidate>
+        <h2 id="modalTitle">New appointment</h2>
+        <div class="two" id="customerFields">
+            <label>Customer name<input type="text" name="customerName" maxlength="100" required></label>
+            <label>Mobile number<input type="tel" name="phone" maxlength="20"></label>
+        </div>
+        <div class="two">
+            <label>Service<select name="serviceId" id="mService"></select></label>
+            <label>Stylist<select name="stylistId" id="mStylist"></select></label>
+        </div>
+        <label>Date<input type="date" name="date" id="mDate" required></label>
+        <div>
+            <div class="small" style="font-weight:700;margin-bottom:6px">Open times</div>
+            <div class="slots" id="mSlots"><span class="muted small">Choose a date.</span></div>
+        </div>
+        <label id="notesField">Notes<input type="text" name="notes" maxlength="500"></label>
+        <label class="switch" style="font-weight:600"><input type="checkbox" name="notify" checked><span class="track"></span>Text the customer a confirmation</label>
+        <div class="form-msg" id="modalMsg"></div>
+        <div class="foot">
+            <button type="button" class="btn btn-danger hidden" id="modalCancelAppt" style="margin-right:auto">Cancel appointment</button>
+            <button type="button" class="btn" id="modalCancel">Close</button>
+            <button type="submit" class="btn btn-gold" id="modalSave" disabled>Save</button>
+        </div>
+    </form>
+</dialog>
+
+<div class="chart-tip" id="chartTip" role="status"></div>
+<div id="toast"></div>
+
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | Applettek Beauty</title>
+    <base href="/">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Find Salons</a>
+        <a href="services.html">Services &amp; Prices</a>
+        <a href="chatbot.html">AI Receptionist</a>
+        <a href="owners.html">For Salon Owners</a>
+        <a href="contact.html">Contact</a>
+        <span id="navAccount"><a href="login.html">Log in</a></span>
+        <a href="index.html#find" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow" id="bookSalonLine">APPOINTMENT BOOKING</p>
+        <h1>Book Your <span>Appointment</span></h1>
+        <p id="bookIntro">Choose a service, who you'd like, and a time. The booking goes straight into the salon's calendar,
+           and your confirmation arrives on WhatsApp.</p>
+    </section>
+
+    <section class="section hidden" id="pickSalon">
+        <h2 style="margin-bottom:16px">Which salon would you like to book?</h2>
+        <div class="salon-picker" id="salonPicker"></div>
+    </section>
+
+    <section class="section book-layout" id="bookLayout">
+        <div>
+            <div class="panel book-step">
+                <h2><span class="step-num">1</span>Choose a service</h2>
+                <div id="serviceChoices"></div>
+            </div>
+
+            <div class="panel book-step">
+                <h2><span class="step-num">2</span>Choose <span id="staffWord">who</span></h2>
+                <div class="choice-grid" id="stylistChoices"><p class="muted small">Choose a service first.</p></div>
+            </div>
+
+            <div class="panel book-step">
+                <h2><span class="step-num">3</span>Pick a day and time</h2>
+                <div class="week-nav">
+                    <button class="btn" id="prevWeek" aria-label="Earlier days">‹ Earlier</button>
+                    <span id="weekLabel"></span>
+                    <button class="btn" id="nextWeek" aria-label="Later days">Later ›</button>
+                </div>
+                <div class="day-strip" id="days"></div>
+                <div id="slots"><p class="muted small">Choose a service to see open times.</p></div>
+            </div>
+
+            <form class="panel book-step form" id="detailsForm" novalidate>
+                <h2><span class="step-num">4</span>Your details</h2>
+                <p class="small muted" id="loginHint"><a class="text-link" href="login.html">Log in</a> or <a class="text-link" href="login.html?mode=signup">create an account</a> to keep all your bookings in one place.</p>
+                <div class="two">
+                    <label>Full name<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+                    <label>Mobile (WhatsApp) number<input type="tel" name="phone" autocomplete="tel" required maxlength="20" placeholder="(555) 123-4567"></label>
+                </div>
+                <label class="check"><input type="checkbox" name="whatsapp" checked> Send my confirmation and any changes on WhatsApp</label>
+                <label>Anything we should know? (optional)<textarea name="notes" maxlength="500" placeholder="For example: first visit, allergies, inspiration photos to bring…" style="min-height:80px"></textarea></label>
+                <div class="form-msg" id="bookMsg"></div>
+            </form>
+        </div>
+
+        <aside class="panel summary-card" id="summary">
+            <h3 id="sumSalon">Your appointment</h3>
+            <dl>
+                <dt>Service</dt><dd id="sumService">–</dd>
+                <dt>With</dt><dd id="sumStylist">–</dd>
+                <dt>Date</dt><dd id="sumDate">–</dd>
+                <dt>Time</dt><dd id="sumTime">–</dd>
+                <dt>Length</dt><dd id="sumLength">–</dd>
+                <dt>Price</dt><dd id="sumPrice">–</dd>
+            </dl>
+            <button class="button primary-button" id="bookBtn" style="width:100%" disabled>Confirm Booking</button>
+            <p class="small muted" style="margin-top:12px" id="policyNote"></p>
+            <p class="small muted" style="margin-top:8px">Need help? <a href="chatbot.html" class="text-link" id="helpChat">Ask the AI receptionist</a></p>
+        </aside>
+    </section>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+            <p>Salons, spas and beauty pros near you. Book online, chat or call, any time, with booking updates on WhatsApp.</p>
+        </div>
+        <div>
+            <h4>For customers</h4>
+            <div class="links">
+                <a href="index.html#find">Find a salon near you</a>
+                <a href="services.html">Services &amp; prices</a>
+                <a href="chatbot.html">Chat with an AI receptionist</a>
+                <a href="account.html">My bookings</a>
+                <a href="login.html?mode=signup">Create an account</a>
+            </div>
+        </div>
+        <div>
+            <h4>For salon owners</h4>
+            <div class="links">
+                <a href="owners.html">List your salon</a>
+                <a href="login.html?mode=signup&amp;role=owner">Register your salon</a>
+                <a href="/dashboard/">Owner dashboard</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Applettek Beauty. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon | Applettek Beauty</title>
+    <base href="/">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Find Salons</a>
+        <a href="services.html">Services &amp; Prices</a>
+        <a href="chatbot.html">AI Receptionist</a>
+        <a href="owners.html">For Salon Owners</a>
+        <a href="contact.html">Contact</a>
+        <span id="navAccount"><a href="login.html">Log in</a></span>
+        <a href="index.html#find" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <div id="salonPage">
+        <section class="salon-hero">
+            <div>
+                <p class="eyebrow"><a href="index.html#find" class="text-link">← All salons</a></p>
+                <h1 id="sName">Loading…</h1>
+                <p class="lead" id="sDesc"></p>
+                <div class="facts" id="sFacts"></div>
+            </div>
+            <div class="cta">
+                <a class="button primary-button" id="sBook" href="#">Book an Appointment</a>
+                <a class="button secondary-button" id="sChat" href="#">Chat with the AI Receptionist</a>
+            </div>
+        </section>
+        <div class="salon-cover" id="sCover"></div>
+        <section class="section salon-grid">
+            <div>
+                <p class="eyebrow">SERVICES &amp; PRICES</p>
+                <h2 style="margin-bottom:18px">What We Offer</h2>
+                <div id="sServices"></div>
+                <p class="eyebrow" style="margin-top:30px">OUR TEAM</p>
+                <div class="team-grid" id="sTeam"></div>
+            </div>
+            <aside>
+                <div class="panel">
+                    <h3>Visit us</h3>
+                    <p id="sAddress" style="margin:8px 0"></p>
+                    <p class="small muted" id="sLandmark"></p>
+                    <p class="small" style="margin-top:10px" id="sLinks"></p>
+                    <div id="sMap" style="height:220px;border-radius:8px;margin-top:14px;background:#efe9df"></div>
+                </div>
+                <div class="panel">
+                    <h3>Opening hours</h3>
+                    <table class="hours-table" id="sHours"></table>
+                </div>
+                <div class="panel">
+                    <h3>Good to know</h3>
+                    <p class="small muted" id="sParking"></p>
+                    <p class="small muted" style="margin-top:8px" id="sPolicy"></p>
+                    <p class="small muted" style="margin-top:8px" id="sWalkin"></p>
+                </div>
+            </aside>
+        </section>
+    </div>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+            <p>Salons, spas and beauty pros near you. Book online, chat or call, any time, with booking updates on WhatsApp.</p>
+        </div>
+        <div>
+            <h4>For customers</h4>
+            <div class="links">
+                <a href="index.html#find">Find a salon near you</a>
+                <a href="services.html">Services &amp; prices</a>
+                <a href="chatbot.html">Chat with an AI receptionist</a>
+                <a href="account.html">My bookings</a>
+                <a href="login.html?mode=signup">Create an account</a>
+            </div>
+        </div>
+        <div>
+            <h4>For salon owners</h4>
+            <div class="links">
+                <a href="owners.html">List your salon</a>
+                <a href="login.html?mode=signup&amp;role=owner">Register your salon</a>
+                <a href="/dashboard/">Owner dashboard</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Applettek Beauty. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/salon.js"></script>
+</body>
+</html>

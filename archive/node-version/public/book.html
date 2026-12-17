@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | Bella Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Bella<span> Salon</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">AI Receptionist</a>
+        <a href="services.html">Services &amp; Pricing</a>
+        <a href="chat.html">Chat with Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="book.html" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">APPOINTMENT BOOKING</p>
+        <h1>Book Your <span>Appointment</span></h1>
+        <p>Choose a service, a stylist and a time. Your appointment is saved straight to our calendar and we'll text you a confirmation.</p>
+    </section>
+
+    <section class="section book-layout">
+        <div>
+            <div class="panel book-step">
+                <h2><span class="step-num">1</span>Choose a service</h2>
+                <div class="choice-grid" id="serviceChoices"></div>
+            </div>
+
+            <div class="panel book-step">
+                <h2><span class="step-num">2</span>Choose a stylist</h2>
+                <div class="choice-grid" id="stylistChoices"><p class="muted small">Choose a service first.</p></div>
+            </div>
+
+            <div class="panel book-step">
+                <h2><span class="step-num">3</span>Pick a day and time</h2>
+                <div class="week-nav">
+                    <button class="btn" id="prevWeek" aria-label="Earlier days">‹ Earlier</button>
+                    <span id="weekLabel"></span>
+                    <button class="btn" id="nextWeek" aria-label="Later days">Later ›</button>
+                </div>
+                <div class="day-strip" id="days"></div>
+                <div id="slots"><p class="muted small">Choose a service to see open times.</p></div>
+            </div>
+
+            <form class="panel book-step form" id="detailsForm" novalidate>
+                <h2><span class="step-num">4</span>Your details</h2>
+                <div class="two">
+                    <label>Full name<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+                    <label>Mobile number<input type="tel" name="phone" autocomplete="tel" required maxlength="20" placeholder="(555) 123-4567"></label>
+                </div>
+                <label>Anything we should know? (optional)<textarea name="notes" maxlength="500" placeholder="For example: first visit, hair length, inspiration photos to bring…" style="min-height:80px"></textarea></label>
+                <div class="form-msg" id="bookMsg"></div>
+            </form>
+        </div>
+
+        <aside class="panel summary-card" id="summary">
+            <h3>Your appointment</h3>
+            <dl>
+                <dt>Service</dt><dd id="sumService">–</dd>
+                <dt>Stylist</dt><dd id="sumStylist">–</dd>
+                <dt>Date</dt><dd id="sumDate">–</dd>
+                <dt>Time</dt><dd id="sumTime">–</dd>
+                <dt>Length</dt><dd id="sumLength">–</dd>
+                <dt>Price</dt><dd id="sumPrice">–</dd>
+            </dl>
+            <button class="button primary-button" id="bookBtn" style="width:100%" disabled>Confirm Booking</button>
+            <p class="small muted" style="margin-top:12px" id="policyNote">We ask for 24 hours' notice to change or cancel.</p>
+            <p class="small muted" style="margin-top:8px">Need help? <a href="chat.html" class="text-link">Ask our AI receptionist</a></p>
+        </aside>
+    </section>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Bella<span> Salon</span></a>
+            <p><a data-salon="address" href="contact.html">214 Maple Avenue, Springfield, IL 62704</a></p>
+            <p><a data-salon="phone" href="tel:5550102030">(555) 010-2030</a></p>
+        </div>
+        <div>
+            <h4>Hours</h4>
+            <p data-salon="hours">Monday 10 AM to 6 PM, Tuesday through Friday 9 AM to 7 PM, Saturday 9 AM to 6 PM, and closed on Sunday.</p>
+        </div>
+        <div>
+            <h4>Visit</h4>
+            <div class="links">
+                <a href="book.html">Book an appointment</a>
+                <a href="chat.html">Chat with our AI receptionist</a>
+                <a href="services.html">Services &amp; pricing</a>
+                <a href="contact.html">Contact us</a>
+                <a href="login.html">Owner login</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Bella Salon. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/site.js"></script>
+<script src="js/common.js"></script>
+<script src="js/book.js"></script>
+</body>
+</html>

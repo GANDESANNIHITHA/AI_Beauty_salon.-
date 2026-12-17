@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features | Applettek AI Salon Receptionist</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contact.html" class="nav-button">Get Started</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">FEATURES</p>
+        <h1>A Receptionist That Answers <span>Every Call</span></h1>
+        <p>
+            When stylists are cutting, coloring or checking out a client, they can't always
+            pick up. A missed call can mean a missed booking. Applettek answers when your team
+            is busy or the salon is closed, books from your real calendar, and passes anything
+            complicated to your team with a short call summary.
+        </p>
+    </section>
+
+    <section class="section">
+        <p class="eyebrow">WHAT THE AI RECEPTIONIST HANDLES</p>
+        <h2>Routine Requests, Handled End to End</h2>
+        <table class="req-table">
+            <thead><tr><th>Customer asks</th><th>What the receptionist does</th></tr></thead>
+            <tbody>
+                <tr><td>“Can I book a haircut on Saturday?”</td><td>Confirms the service, date and stylist preference. Offers open times, repeats the chosen details, books the slot and sends a text confirmation.</td></tr>
+                <tr><td>“Can I move or cancel my appointment?”</td><td>Finds the booking by the caller's number, verifies the name on it, explains the salon's change policy, and updates the appointment once the caller confirms.</td></tr>
+                <tr><td>“How much is a balayage?”</td><td>Shares the salon's approved starting price or range, explains when a consultation is required, and offers to book it.</td></tr>
+                <tr><td>“Can I walk in today?”</td><td>Shares the walk-in policy and offers today's open appointments when the salon takes same-day bookings.</td></tr>
+                <tr><td>“What time do you close? Where can I park?”</td><td>Answers from the salon's approved information: hours, location, parking, services and policies.</td></tr>
+                <tr><td>“I need appointments for a bridal party.”</td><td>Collects the event date, group size, services and callback number, then sends the details to the salon team.</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <p class="eyebrow">HOW IT'S BUILT</p>
+        <h2>Five Parts Working Together</h2>
+        <div class="feature-rows">
+            <article class="feature-row">
+                <div class="num">01</div>
+                <div>
+                    <h3>Phone answering on your existing number</h3>
+                    <p>Keep your salon's number. Turn on call forwarding for busy, unanswered or after-hours calls and the AI picks up.</p>
+                    <ul>
+                        <li>Separate greetings for busy hours and after hours</li>
+                        <li>Natural speech in, natural speech out</li>
+                        <li>Recognizes returning clients by caller ID</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="feature-row">
+                <div class="num">02</div>
+                <div>
+                    <h3>Live booking calendar</h3>
+                    <p>Checks real availability using each service's length, every stylist's working days and skills, and the cleanup buffer between clients.</p>
+                    <ul>
+                        <li>Confirms an appointment only after the calendar has saved it</li>
+                        <li>If someone takes the slot mid-call, it offers the next best time</li>
+                        <li>If the calendar can't be reached, it never guesses: it takes a callback request</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="feature-row">
+                <div class="num">03</div>
+                <div>
+                    <h3>Text confirmations</h3>
+                    <p>Every booking, change and cancellation sends a text with the service, stylist, date, time and salon address.</p>
+                </div>
+            </article>
+            <article class="feature-row">
+                <div class="num">04</div>
+                <div>
+                    <h3>Staff handoff</h3>
+                    <p>Complaints, price exceptions, group bookings and callers who ask for a person go to your team.</p>
+                    <ul>
+                        <li>Transfers the call when a team member is free</li>
+                        <li>Otherwise takes the caller's name, reason and callback number</li>
+                        <li>Every request arrives with a short call summary and the full transcript</li>
+                    </ul>
+                </div>
+            </article>
+            <article class="feature-row">
+                <div class="num">05</div>
+                <div>
+                    <h3>Owner dashboard</h3>
+                    <p>See calls answered, appointments booked or changed, and requests waiting for follow-up. It updates live, so new bookings appear on the calendar as they happen.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <p class="eyebrow">SEE IT WORK</p>
+        <h2>Call the Demo Salon and Book a Haircut.</h2>
+        <p>Watch the appointment land on the owner's calendar without anyone picking up the phone.</p>
+        <a href="demo.html" class="button light-button">Try the Live Demo</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">Applettek<span>.</span></a>
+    <p>AI-powered salon reception, made simple.</p>
+    <p>© <span id="currentYear"></span> Applettek. All rights reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

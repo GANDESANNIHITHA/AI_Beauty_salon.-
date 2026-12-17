@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Bella Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Bella<span> Salon</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">AI Receptionist</a>
+        <a href="services.html">Services &amp; Pricing</a>
+        <a href="chat.html">Chat with Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="book.html" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">CONTACT</p>
+        <h1>Get in <span>Touch</span></h1>
+        <p>Call us, stop by, or send a message. Our team reads every message and replies within one business day.</p>
+    </section>
+
+    <section class="section">
+        <div class="contact-grid">
+            <form class="panel form" id="contactForm" novalidate>
+                <h3>Send us a message</h3>
+                <div class="two">
+                    <label>Your name<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+                    <label>Email<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+                </div>
+                <div class="two">
+                    <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+                    <label>Topic
+                        <select name="topic">
+                            <option>General question</option>
+                            <option>Group or bridal booking</option>
+                            <option>Feedback about a visit</option>
+                            <option>Gift cards</option>
+                            <option>Careers</option>
+                        </select>
+                    </label>
+                </div>
+                <label>Message<textarea name="message" required maxlength="2000"></textarea></label>
+                <div class="form-msg" id="formMsg"></div>
+                <button type="submit" class="button primary-button">Send Message</button>
+            </form>
+
+            <aside class="panel contact-aside">
+                <h3>Visit Bella Salon</h3>
+                <ul>
+                    <li><b>Address</b><a data-salon="address" href="#">214 Maple Avenue, Springfield, IL 62704</a><br><span data-salon="landmark"></span></li>
+                    <li><b>Phone</b><a data-salon="phone" href="tel:5550102030">(555) 010-2030</a><br>Our AI receptionist answers when the team is busy or we're closed.</li>
+                    <li><b>Parking</b><span data-salon="parking">Free parking behind the salon.</span></li>
+                </ul>
+                <h3 style="margin-top:22px">Opening hours <span data-salon="open" style="font-size:13px;margin-left:6px"></span></h3>
+                <table class="hours-table" id="hoursTable"></table>
+                <p style="margin-top:18px"><a class="text-link" href="chat.html">Need an answer now? Chat with our AI receptionist →</a></p>
+            </aside>
+        </div>
+    </section>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const form = document.getElementById("contactForm");
+    const msg = document.getElementById("formMsg");
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.message.trim()) {
+            msg.className = "form-msg err";
+            msg.textContent = "Please enter your name, a valid email address and a message.";
+            return;
+        }
+        const btn = form.querySelector("button[type=submit]");
+        btn.disabled = true;
+        try {
+            const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || "Something went wrong.");
+            form.reset();
+            msg.className = "form-msg ok";
+            msg.textContent = `Thanks, ${data.name.trim().split(" ")[0]}! Your message is with our team and we'll reply within one business day.`;
+        } catch (err) {
+            msg.className = "form-msg err";
+            msg.textContent = err.message;
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    try {
+        const s = await Salon.load();
+        const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
+        document.getElementById("hoursTable").innerHTML = s.hours.map((h) =>
+            `<tr class="${h.day === today ? "today" : ""}"><td>${h.day}</td><td>${h.open ? `${h.open} – ${h.close}` : "Closed"}</td></tr>`).join("");
+    } catch { /* keep the page usable */ }
+});
+</script>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Bella<span> Salon</span></a>
+            <p><a data-salon="address" href="contact.html">214 Maple Avenue, Springfield, IL 62704</a></p>
+            <p><a data-salon="phone" href="tel:5550102030">(555) 010-2030</a></p>
+        </div>
+        <div>
+            <h4>Hours</h4>
+            <p data-salon="hours">Monday 10 AM to 6 PM, Tuesday through Friday 9 AM to 7 PM, Saturday 9 AM to 6 PM, and closed on Sunday.</p>
+        </div>
+        <div>
+            <h4>Visit</h4>
+            <div class="links">
+                <a href="book.html">Book an appointment</a>
+                <a href="chat.html">Chat with our AI receptionist</a>
+                <a href="services.html">Services &amp; pricing</a>
+                <a href="contact.html">Contact us</a>
+                <a href="login.html">Owner login</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Bella Salon. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

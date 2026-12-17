@@ -1,0 +1,55 @@
+/* Online booking page: service, stylist, day and time pickers and the summary card. */
+
+.book-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.book-step { margin-bottom: 18px; }
+.book-step h2 { font-family: 'Playfair Display', serif; font-size: 21px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gold); color: white;
+    display: inline-grid; place-items: center;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+}
+.choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.choice {
+    border: 1px solid var(--border);
+    background: #fdfcfa;
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: 0.15s;
+}
+.choice b { display: block; font-size: 14px; }
+.choice span { font-size: 12px; color: var(--muted); }
+.choice:hover { border-color: var(--gold); }
+.choice.selected { border-color: var(--gold); background: #f6ead6; box-shadow: 0 0 0 1px var(--gold); }
+.choice:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 12px; }
+.day {
+    border: 1px solid var(--border); background: #fdfcfa; border-radius: 8px;
+    padding: 8px 4px; text-align: center; font: inherit; cursor: pointer;
+}
+.day small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.day b { font-size: 18px; font-family: 'Playfair Display', serif; }
+.day.selected { border-color: var(--gold); background: #f6ead6; box-shadow: 0 0 0 1px var(--gold); }
+.day.closed { opacity: 0.45; }
+.week-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
+
+.slot-group { margin-bottom: 14px; }
+.slot-group h4 { font-size: 13px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.slot-group h4 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.summary-card { position: sticky; top: 100px; }
+.summary-card dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 14px; margin: 14px 0 18px; }
+.summary-card dt { color: var(--muted); }
+.summary-card dd { font-weight: 700; }
+.confirm-box { text-align: center; padding: 20px 10px; }
+.confirm-box .tick { width: 58px; height: 58px; border-radius: 50%; background: #e2f1e7; color: #2e6b45; display: grid; place-items: center; font-size: 28px; margin: 0 auto 12px; }
+
+@media (max-width: 1100px) {
+    .book-layout { grid-template-columns: minmax(0, 1fr); }
+    .summary-card { position: static; }
+}
+@media (max-width: 860px) { .choice-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 650px) { .day-strip { grid-template-columns: repeat(4, 1fr); } }

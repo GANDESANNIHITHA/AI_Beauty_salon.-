@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applettek Beauty | Book Salons, Spas & Beauty Services Near You</title>
+    <base href="/">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Find Salons</a>
+        <a href="services.html">Services &amp; Prices</a>
+        <a href="chatbot.html">AI Receptionist</a>
+        <a href="owners.html">For Salon Owners</a>
+        <a href="contact.html">Contact</a>
+        <span id="navAccount"><a href="login.html">Log in</a></span>
+        <a href="index.html#find" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="search-hero">
+        <div>
+            <p class="eyebrow">HAIR · SKIN · SPA · NAILS · MAKEUP · BRIDAL</p>
+            <h1>Beauty Appointments <span>Near You,</span> Booked in Seconds.</h1>
+            <p class="lead">Find salons, spas and beauty pros nearby, compare services and prices, and book a time that suits you.
+               Your confirmation arrives on WhatsApp, and the salon is alerted straight away.</p>
+            <form class="search-box" id="searchForm" autocomplete="off">
+                <label>Where
+                    <input type="search" id="placeInput" placeholder="ZIP code, city or address" aria-label="Location">
+                </label>
+                <label>What
+                    <select id="serviceSelect" aria-label="Service"><option value="">All services</option></select>
+                </label>
+                <button class="button primary-button" type="submit">Search</button>
+            </form>
+            <button class="locate-btn" id="locateBtn" type="button">◎ Use my current location</button>
+            <p class="place-note" id="placeNote"></p>
+        </div>
+        <div class="hero-image">
+            <img src="assets/images/ig1.jpeg" alt="Inside a salon">
+            <div class="floating-card">
+                <span class="status-dot"></span>
+                Booking updates on WhatsApp
+                <small>Confirmations, changes and reminders</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="find" style="padding-top:10px">
+        <div class="cat-chips" id="catChips"></div>
+        <div class="results-head">
+            <div>
+                <h2 id="resultsTitle">Salons near you</h2>
+                <p class="muted small" id="resultsSub"></p>
+            </div>
+            <label class="switch"><input type="checkbox" id="openNow"><span class="track"></span>Open now</label>
+        </div>
+        <div class="results-layout">
+            <div class="results-list" id="results"><p class="muted">Loading salons…</p></div>
+            <div class="map-card"><div id="map"></div></div>
+        </div>
+    </section>
+
+    <section class="how-section section">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>Find, Book, Relax</h2>
+        <div class="steps-grid">
+            <div class="step"><span>01</span><h3>Find nearby</h3><p>Search by ZIP code or your location. The nearest salons and spas come first.</p></div>
+            <div class="step"><span>02</span><h3>Pick a service</h3><p>Haircuts, facials, massages, nails, makeup, bridal and more, with clear prices.</p></div>
+            <div class="step"><span>03</span><h3>Book your time</h3><p>Choose a time online, or let the salon's AI receptionist book it for you in chat.</p></div>
+            <div class="step"><span>04</span><h3>Get it on WhatsApp</h3><p>Your confirmation arrives on WhatsApp, and the salon is alerted right away.</p></div>
+        </div>
+    </section>
+
+    <section class="feature-section section">
+        <div class="feature-image">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1000" alt="A stylist with a client">
+        </div>
+        <div class="feature-content">
+            <p class="eyebrow">YOUR BOOKINGS IN ONE PLACE</p>
+            <h2>Create a Free Account</h2>
+            <p class="muted">Save your details once, see every upcoming appointment across salons, cancel in a tap,
+               and keep all your WhatsApp confirmations together.</p>
+            <ul>
+                <li>✓ Faster booking: your name and number are filled in</li>
+                <li>✓ All your appointments, at every salon, on one page</li>
+                <li>✓ WhatsApp confirmations and changes</li>
+                <li>✓ Chat bookings link to your account too</li>
+            </ul>
+            <div class="hero-buttons" style="margin-top:0">
+                <a href="login.html?mode=signup" class="button primary-button">Sign Up Free</a>
+                <a href="login.html" class="button secondary-button">Log In</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <p class="eyebrow">OWN A SALON, SPA OR BEAUTY STUDIO?</p>
+        <h2>Get Online Bookings and an AI Receptionist.</h2>
+        <p>List your business, set your services and prices, and get a WhatsApp alert for every booking.</p>
+        <a href="owners.html" class="button light-button">List Your Salon</a>
+    </section>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+            <p>Salons, spas and beauty pros near you. Book online, chat or call, any time, with booking updates on WhatsApp.</p>
+        </div>
+        <div>
+            <h4>For customers</h4>
+            <div class="links">
+                <a href="index.html#find">Find a salon near you</a>
+                <a href="services.html">Services &amp; prices</a>
+                <a href="chatbot.html">Chat with an AI receptionist</a>
+                <a href="account.html">My bookings</a>
+                <a href="login.html?mode=signup">Create an account</a>
+            </div>
+        </div>
+        <div>
+            <h4>For salon owners</h4>
+            <div class="links">
+                <a href="owners.html">List your salon</a>
+                <a href="login.html?mode=signup&amp;role=owner">Register your salon</a>
+                <a href="/dashboard/">Owner dashboard</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Applettek Beauty. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

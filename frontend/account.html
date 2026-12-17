@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | Applettek Beauty</title>
+    <base href="/">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Find Salons</a>
+        <a href="services.html">Services &amp; Prices</a>
+        <a href="chatbot.html">AI Receptionist</a>
+        <a href="owners.html">For Salon Owners</a>
+        <a href="contact.html">Contact</a>
+        <span id="navAccount"><a href="login.html">Log in</a></span>
+        <a href="index.html#find" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">MY ACCOUNT</p>
+        <h1>Hi <span id="hiName">there</span></h1>
+        <p>Your appointments at every salon, and the WhatsApp messages we've sent you.</p>
+    </section>
+    <section class="section account-grid" style="padding-top:10px">
+        <div>
+            <div class="panel">
+                <div class="panel-head"><h2>Upcoming appointments</h2><a class="btn btn-gold" href="index.html#find">+ Book something new</a></div>
+                <div id="upcoming"><p class="muted">Loading…</p></div>
+            </div>
+            <div class="panel">
+                <h2>Past appointments</h2>
+                <div id="past"></div>
+            </div>
+        </div>
+        <aside>
+            <div class="wa-head"><i>✆</i>WhatsApp messages</div>
+            <div class="wa-thread" id="waThread"><p class="muted small">No messages yet.</p></div>
+            <form class="panel form" id="profileForm" style="margin-top:18px" novalidate>
+                <h3>My details</h3>
+                <label>Full name<input type="text" name="name" maxlength="100"></label>
+                <label>Mobile (WhatsApp) number<input type="tel" name="phone" maxlength="20"></label>
+                <label class="check"><input type="checkbox" name="whatsappOptIn"> Send my booking updates on WhatsApp</label>
+                <details>
+                    <summary class="small" style="cursor:pointer;font-weight:700">Change password</summary>
+                    <div class="form" style="margin-top:10px">
+                        <label>Current password<input type="password" name="currentPassword" autocomplete="current-password"></label>
+                        <label>New password<input type="password" name="newPassword" autocomplete="new-password"></label>
+                    </div>
+                </details>
+                <div class="form-msg" id="profileMsg"></div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <button class="button primary-button" type="submit">Save</button>
+                    <button class="button ghost" type="button" id="logoutBtn">Log out</button>
+                </div>
+            </form>
+        </aside>
+    </section>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+            <p>Salons, spas and beauty pros near you. Book online, chat or call, any time, with booking updates on WhatsApp.</p>
+        </div>
+        <div>
+            <h4>For customers</h4>
+            <div class="links">
+                <a href="index.html#find">Find a salon near you</a>
+                <a href="services.html">Services &amp; prices</a>
+                <a href="chatbot.html">Chat with an AI receptionist</a>
+                <a href="account.html">My bookings</a>
+                <a href="login.html?mode=signup">Create an account</a>
+            </div>
+        </div>
+        <div>
+            <h4>For salon owners</h4>
+            <div class="links">
+                <a href="owners.html">List your salon</a>
+                <a href="login.html?mode=signup&amp;role=owner">Register your salon</a>
+                <a href="/dashboard/">Owner dashboard</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Applettek Beauty. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

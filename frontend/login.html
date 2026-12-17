@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In or Sign Up | Applettek Beauty</title>
+    <base href="/">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Find Salons</a>
+        <a href="services.html">Services &amp; Prices</a>
+        <a href="chatbot.html">AI Receptionist</a>
+        <a href="owners.html">For Salon Owners</a>
+        <a href="contact.html">Contact</a>
+        <span id="navAccount"><a href="login.html">Log in</a></span>
+        <a href="index.html#find" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="auth-wrap">
+        <div class="auth-card">
+            <p class="eyebrow" id="authEyebrow">WELCOME</p>
+            <h1 id="authTitle">Log in</h1>
+            <p class="muted small" id="authSub">Customers and salon owners use the same login.</p>
+            <div class="tabs" role="tablist">
+                <button type="button" id="tabLogin" class="on" role="tab">Log in</button>
+                <button type="button" id="tabSignup" role="tab">Sign up</button>
+            </div>
+
+            <form class="form" id="loginForm" novalidate>
+                <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+                <div class="form-msg" id="loginMsg"></div>
+                <button class="button primary-button" type="submit">Log In</button>
+            </form>
+
+            <form class="form hidden" id="signupForm" novalidate>
+                <div class="role-pick">
+                    <label><input type="radio" name="role" value="customer" checked>I want to book<small>Customer account</small></label>
+                    <label><input type="radio" name="role" value="owner">I own a salon<small>List my salon or spa</small></label>
+                </div>
+                <label>Full name<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+                <label>Email<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+                <label>Mobile (WhatsApp) number<input type="tel" name="phone" autocomplete="tel" required maxlength="20" placeholder="(555) 123-4567"></label>
+                <label>Password<input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters, letters and numbers"></label>
+                <label class="check"><input type="checkbox" name="whatsappOptIn" checked> <span id="waOptText">Send my booking confirmations and changes on WhatsApp</span></label>
+                <div class="form-msg" id="signupMsg"></div>
+                <button class="button primary-button" type="submit" id="signupBtn">Create Account</button>
+            </form>
+            <div class="demo-box hidden" id="demoBox"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+            <p>Salons, spas and beauty pros near you. Book online, chat or call, any time, with booking updates on WhatsApp.</p>
+        </div>
+        <div>
+            <h4>For customers</h4>
+            <div class="links">
+                <a href="index.html#find">Find a salon near you</a>
+                <a href="services.html">Services &amp; prices</a>
+                <a href="chatbot.html">Chat with an AI receptionist</a>
+                <a href="account.html">My bookings</a>
+                <a href="login.html?mode=signup">Create an account</a>
+            </div>
+        </div>
+        <div>
+            <h4>For salon owners</h4>
+            <div class="links">
+                <a href="owners.html">List your salon</a>
+                <a href="login.html?mode=signup&amp;role=owner">Register your salon</a>
+                <a href="/dashboard/">Owner dashboard</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Applettek Beauty. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

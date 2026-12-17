@@ -1,0 +1,479 @@
+{
+  "appointments": [
+    {
+      "id": "A100",
+      "customerName": "Olivia Brown",
+      "phone": "5552310044",
+      "serviceId": "haircut",
+      "stylistId": "maya",
+      "date": "2026-12-19",
+      "start": 540,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A101",
+      "customerName": "Emma Wilson",
+      "phone": "5552310187",
+      "serviceId": "highlights",
+      "stylistId": "maya",
+      "date": "2026-12-19",
+      "start": 600,
+      "duration": 120,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A102",
+      "customerName": "Ava Martinez",
+      "phone": "5552310922",
+      "serviceId": "color",
+      "stylistId": "maya",
+      "date": "2026-12-19",
+      "start": 750,
+      "duration": 90,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A103",
+      "customerName": "Liam Johnson",
+      "phone": "5552310311",
+      "serviceId": "mens",
+      "stylistId": "jordan",
+      "date": "2026-12-19",
+      "start": 600,
+      "duration": 30,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A104",
+      "customerName": "Chloe Davis",
+      "phone": "5552310650",
+      "serviceId": "blowout",
+      "stylistId": "jordan",
+      "date": "2026-12-19",
+      "start": 660,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A105",
+      "customerName": "Grace Lee",
+      "phone": "5552310733",
+      "serviceId": "blowout",
+      "stylistId": "jordan",
+      "date": "2026-12-19",
+      "start": 840,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A106",
+      "customerName": "Noah Garcia",
+      "phone": "5552310819",
+      "serviceId": "haircut",
+      "stylistId": "jordan",
+      "date": "2026-12-19",
+      "start": 900,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A107",
+      "customerName": "Mia Thompson",
+      "phone": "5552310276",
+      "serviceId": "balayage",
+      "stylistId": "priya",
+      "date": "2026-12-19",
+      "start": 570,
+      "duration": 180,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A108",
+      "customerName": "Zoe Clark",
+      "phone": "5552310455",
+      "serviceId": "color",
+      "stylistId": "priya",
+      "date": "2026-12-19",
+      "start": 840,
+      "duration": 90,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A109",
+      "customerName": "Hannah Scott",
+      "phone": "5552310508",
+      "serviceId": "color",
+      "stylistId": "maya",
+      "date": "2026-12-15",
+      "start": 600,
+      "duration": 90,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A110",
+      "customerName": "Ethan Wright",
+      "phone": "5552310962",
+      "serviceId": "haircut",
+      "stylistId": "jordan",
+      "date": "2026-12-15",
+      "start": 780,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A111",
+      "customerName": "Lucas Hill",
+      "phone": "5552310134",
+      "serviceId": "mens",
+      "stylistId": "alex",
+      "date": "2026-12-15",
+      "start": 570,
+      "duration": 30,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A112",
+      "customerName": "Sarah Lee",
+      "phone": "5552014477",
+      "serviceId": "color",
+      "stylistId": "priya",
+      "date": "2026-12-16",
+      "start": 660,
+      "duration": 90,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A113",
+      "customerName": "Isla Adams",
+      "phone": "5552310271",
+      "serviceId": "blowout",
+      "stylistId": "maya",
+      "date": "2026-12-16",
+      "start": 900,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A114",
+      "customerName": "Ben Turner",
+      "phone": "5552310399",
+      "serviceId": "kids",
+      "stylistId": "alex",
+      "date": "2026-12-16",
+      "start": 960,
+      "duration": 30,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A115",
+      "customerName": "Lily Baker",
+      "phone": "5552310640",
+      "serviceId": "updo",
+      "stylistId": "jordan",
+      "date": "2026-12-17",
+      "start": 1020,
+      "duration": 60,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A116",
+      "customerName": "Sophia King",
+      "phone": "5552310588",
+      "serviceId": "haircut",
+      "stylistId": "maya",
+      "date": "2026-12-17",
+      "start": 720,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A117",
+      "customerName": "Ella Young",
+      "phone": "5552310742",
+      "serviceId": "highlights",
+      "stylistId": "priya",
+      "date": "2026-12-18",
+      "start": 600,
+      "duration": 120,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    },
+    {
+      "id": "A118",
+      "customerName": "Jack Allen",
+      "phone": "5552310826",
+      "serviceId": "haircut",
+      "stylistId": "alex",
+      "date": "2026-12-18",
+      "start": 870,
+      "duration": 45,
+      "status": "booked",
+      "source": "staff",
+      "callId": null,
+      "notes": "",
+      "createdAt": "2026-12-09T16:51:21.072Z",
+      "updatedAt": "2026-12-09T16:51:21.072Z",
+      "history": [
+        {
+          "at": "2026-12-09T16:51:21.072Z",
+          "action": "booked",
+          "by": "staff"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "id": "C1001",
+      "callerPhone": "5553849921",
+      "callerName": null,
+      "channel": "web",
+      "externalId": null,
+      "greetingMode": "after_hours",
+      "status": "completed",
+      "outcome": "no action",
+      "summary": "Caller did not complete a request.",
+      "actions": [],
+      "transcript": [
+        {
+          "from": "ai",
+          "text": "Thanks for calling Bella Salon. We're closed right now, but I'm the automated receptionist, and I can book or change appointments and answer questions. How can I help?",
+          "at": "2026-12-13T09:03:50.007Z"
+        }
+      ],
+      "startedAt": "2026-12-13T09:03:50.003Z",
+      "endedAt": "2026-12-13T09:05:00.228Z"
+    }
+  ],
+  "followups": [],
+  "sms": [],
+  "leads": [],
+  "settings": {
+    "greetingMode": "auto",
+    "staffAvailable": false,
+    "calendarOnline": true
+  },
+  "counters": {
+    "A": 1000,
+    "C": 1001,
+    "F": 1000,
+    "S": 1000,
+    "L": 1000
+  }
+}

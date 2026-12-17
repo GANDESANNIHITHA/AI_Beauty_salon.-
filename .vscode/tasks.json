@@ -1,0 +1,27 @@
+{
+    // Terminal > Run Task... to use these.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Install Python packages",
+            "type": "shell",
+            "command": "\"${command:python.interpreterPath}\" -m pip install -r backend/requirements.txt",
+            "problemMatcher": []
+        },
+        {
+            "label": "Start salon server",
+            "type": "shell",
+            "command": "\"${command:python.interpreterPath}\" backend/app.py",
+            "isBackground": true,
+            "problemMatcher": [],
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "Run conversation tests",
+            "type": "shell",
+            "command": "\"${command:python.interpreterPath}\" backend/test_receptionist.py",
+            "problemMatcher": [],
+            "group": { "kind": "test", "isDefault": true }
+        }
+    ]
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Applettek Beauty</title>
+    <base href="/">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Find Salons</a>
+        <a href="services.html">Services &amp; Prices</a>
+        <a href="chatbot.html">AI Receptionist</a>
+        <a href="owners.html">For Salon Owners</a>
+        <a href="contact.html">Contact</a>
+        <span id="navAccount"><a href="login.html">Log in</a></span>
+        <a href="index.html#find" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">CONTACT</p>
+        <h1>We're Here to <span>Help</span></h1>
+        <p>Questions about a booking, a salon, or listing your business? Send us a message. If it's about a
+           specific salon, choose it below and the salon gets your message too.</p>
+    </section>
+    <section class="section contact-grid" style="padding-top:10px">
+        <form class="panel form" id="contactForm" novalidate>
+            <div class="two">
+                <label>Your name<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+                <label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+            </div>
+            <div class="two">
+                <label>Phone (optional)<input type="tel" name="phone" maxlength="40" autocomplete="tel"></label>
+                <label>About<select name="topic">
+                    <option>General question</option><option>A booking</option><option>Listing my salon</option>
+                    <option>Feedback</option><option>Group or bridal booking</option>
+                </select></label>
+            </div>
+            <label>Salon (optional)<select name="salon" id="contactSalon"><option value="">Not about a specific salon</option></select></label>
+            <label>Message<textarea name="message" required maxlength="2000"></textarea></label>
+            <div class="form-msg" id="contactMsg"></div>
+            <button class="button primary-button" type="submit">Send Message</button>
+        </form>
+        <aside class="panel contact-aside">
+            <h3>Quick answers</h3>
+            <ul>
+                <li><b>Change or cancel a booking</b>Open <a class="text-link" href="account.html">My bookings</a>, or chat with the salon's AI receptionist.</li>
+                <li><b>Didn't get your WhatsApp confirmation?</b>Check the number on your booking, and that WhatsApp is installed on that phone.</li>
+                <li><b>List your salon</b><a class="text-link" href="owners.html">See how it works</a> and register in minutes.</li>
+            </ul>
+        </aside>
+    </section>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+            <p>Salons, spas and beauty pros near you. Book online, chat or call, any time, with booking updates on WhatsApp.</p>
+        </div>
+        <div>
+            <h4>For customers</h4>
+            <div class="links">
+                <a href="index.html#find">Find a salon near you</a>
+                <a href="services.html">Services &amp; prices</a>
+                <a href="chatbot.html">Chat with an AI receptionist</a>
+                <a href="account.html">My bookings</a>
+                <a href="login.html?mode=signup">Create an account</a>
+            </div>
+        </div>
+        <div>
+            <h4>For salon owners</h4>
+            <div class="links">
+                <a href="owners.html">List your salon</a>
+                <a href="login.html?mode=signup&amp;role=owner">Register your salon</a>
+                <a href="/dashboard/">Owner dashboard</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Applettek Beauty. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const sel = document.getElementById("contactSalon");
+    try {
+        const r = await api.get("/api/salons");
+        sel.innerHTML += r.salons.map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join("");
+        const want = new URLSearchParams(location.search).get("salon");
+        if (want) sel.value = want;
+    } catch { /* optional */ }
+    const form = document.getElementById("contactForm");
+    const msg = document.getElementById("contactMsg");
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        msg.className = "form-msg";
+        try {
+            await api.send("POST", "/api/contact", Object.fromEntries(new FormData(form)));
+            form.reset();
+            msg.className = "form-msg ok";
+            msg.textContent = "Thanks! Your message has been sent. We'll get back to you soon.";
+        } catch (err) {
+            msg.className = "form-msg err";
+            msg.textContent = err.message;
+        }
+    });
+});
+</script>
+</body>
+</html>

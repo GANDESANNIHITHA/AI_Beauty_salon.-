@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Login | Bella Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Bella<span> Salon</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">AI Receptionist</a>
+        <a href="services.html">Services &amp; Pricing</a>
+        <a href="chat.html">Chat with Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="book.html" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main class="login-wrap">
+    <form class="panel login-card form" id="loginForm" novalidate>
+        <p class="eyebrow" style="margin-bottom:6px">SALON OWNER</p>
+        <h1>Owner Login</h1>
+        <p class="muted small">Sign in to see appointments, calls, AI summaries, customers and follow-ups.</p>
+        <label>Email<input type="email" name="email" autocomplete="username" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <div class="form-msg" id="loginMsg"></div>
+        <button type="submit" class="button primary-button">Log In</button>
+        <div class="demo-hint hidden" id="demoHint">
+            Demo mode: this server is using the sample owner login from <b>.env.example</b>.
+            Set <b>OWNER_EMAIL</b> and <b>OWNER_PASSWORD</b> in <b>.env</b> before going live.
+        </div>
+        <p class="small muted"><a href="index.html" class="text-link">← Back to the website</a></p>
+    </form>
+</main>
+<script>
+(async () => {
+    const next = new URLSearchParams(location.search).get("next");
+    const target = next && /^\/[a-z]+\.html$/.test(next) ? next : "/dashboard.html";
+    const st = await fetch("/api/auth/status").then((r) => r.json()).catch(() => ({}));
+    if (st.loggedIn) return location.replace(target);
+    if (st.usingDefault) document.getElementById("demoHint").classList.remove("hidden");
+
+    const form = document.getElementById("loginForm");
+    const msg = document.getElementById("loginMsg");
+    form.email.focus();
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector("button[type=submit]");
+        btn.disabled = true;
+        msg.className = "form-msg";
+        try {
+            const res = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: form.email.value, password: form.password.value }),
+            });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || "Could not log in.");
+            location.replace(target);
+        } catch (err) {
+            msg.className = "form-msg err";
+            msg.textContent = err.message;
+            form.password.value = "";
+            form.password.focus();
+        } finally {
+            btn.disabled = false;
+        }
+    });
+})();
+</script>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Bella<span> Salon</span></a>
+            <p><a data-salon="address" href="contact.html">214 Maple Avenue, Springfield, IL 62704</a></p>
+            <p><a data-salon="phone" href="tel:5550102030">(555) 010-2030</a></p>
+        </div>
+        <div>
+            <h4>Hours</h4>
+            <p data-salon="hours">Monday 10 AM to 6 PM, Tuesday through Friday 9 AM to 7 PM, Saturday 9 AM to 6 PM, and closed on Sunday.</p>
+        </div>
+        <div>
+            <h4>Visit</h4>
+            <div class="links">
+                <a href="book.html">Book an appointment</a>
+                <a href="chat.html">Chat with our AI receptionist</a>
+                <a href="services.html">Services &amp; pricing</a>
+                <a href="contact.html">Contact us</a>
+                <a href="login.html">Owner login</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Bella Salon. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

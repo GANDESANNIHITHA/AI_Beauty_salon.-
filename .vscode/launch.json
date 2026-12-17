@@ -1,0 +1,39 @@
+{
+    // Press F5 and pick "Run website + open Chrome" to start the salon server and open the site.
+    // Needs the Python extension (ms-python.python). Install packages first (for the Python VS Code uses):
+    //   Terminal > Run Task... > Install Python packages
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "debugpy",
+            "request": "launch",
+            "name": "Run salon server (Flask)",
+            "program": "${workspaceFolder}/backend/app.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "type": "debugpy",
+            "request": "launch",
+            "name": "Run conversation tests",
+            "program": "${workspaceFolder}/backend/test_receptionist.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open the website in Chrome",
+            "url": "http://localhost:8080/",
+            "webRoot": "${workspaceFolder}/frontend"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Run website + open Chrome",
+            "configurations": ["Run salon server (Flask)", "Open the website in Chrome"],
+            "stopAll": true
+        }
+    ]
+}

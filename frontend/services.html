@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Prices | Applettek Beauty</title>
+    <base href="/">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Find Salons</a>
+        <a href="services.html">Services &amp; Prices</a>
+        <a href="chatbot.html">AI Receptionist</a>
+        <a href="owners.html">For Salon Owners</a>
+        <a href="contact.html">Contact</a>
+        <span id="navAccount"><a href="login.html">Log in</a></span>
+        <a href="index.html#find" class="nav-button">Book Now</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">SERVICES &amp; PRICES</p>
+        <h1>Every Beauty Service, <span>One Place</span></h1>
+        <p>Hair, facials and skin care, spa and massage, nails, makeup, bridal and events, and barbering.
+           Prices are set by each salon; here's what they start at near you.</p>
+    </section>
+    <section class="section" style="padding-top:10px">
+        <div class="cat-chips" id="catNav"></div>
+        <div id="catalog" style="margin-top:24px"><p class="muted">Loading services…</p></div>
+    </section>
+    <section class="cta-section">
+        <p class="eyebrow">FOUND WHAT YOU NEED?</p>
+        <h2>See Who Offers It Near You.</h2>
+        <p>Search by your ZIP code or location and book in under a minute.</p>
+        <a href="index.html#find" class="button light-button">Find a Salon</a>
+    </section>
+</main>
+
+<footer class="footer site-footer">
+    <div class="cols4">
+        <div>
+            <a href="index.html" class="logo">Applettek<span> Beauty</span></a>
+            <p>Salons, spas and beauty pros near you. Book online, chat or call, any time, with booking updates on WhatsApp.</p>
+        </div>
+        <div>
+            <h4>For customers</h4>
+            <div class="links">
+                <a href="index.html#find">Find a salon near you</a>
+                <a href="services.html">Services &amp; prices</a>
+                <a href="chatbot.html">Chat with an AI receptionist</a>
+                <a href="account.html">My bookings</a>
+                <a href="login.html?mode=signup">Create an account</a>
+            </div>
+        </div>
+        <div>
+            <h4>For salon owners</h4>
+            <div class="links">
+                <a href="owners.html">List your salon</a>
+                <a href="login.html?mode=signup&amp;role=owner">Register your salon</a>
+                <a href="/dashboard/">Owner dashboard</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+        </div>
+    </div>
+    <div class="legal">
+        <span>© <span id="currentYear"></span> Applettek Beauty. All rights reserved.</span>
+        <span>AI receptionist powered by Applettek</span>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const [p, r] = await Promise.all([api.get("/api/platform"), api.get("/api/salons")]);
+    const offered = {};
+    r.salons.forEach((s) => s.services.forEach((x) => {
+        const o = (offered[x.id] ||= { salons: [], min: Infinity, max: 0, free: false });
+        o.salons.push(s.name);
+        if (x.price.free) o.free = true;
+        else { o.min = Math.min(o.min, x.price.from); o.max = Math.max(o.max, x.price.to || x.price.from); }
+    }));
+    document.getElementById("catNav").innerHTML = p.categories.map((c) =>
+        `<a class="cat-chip" href="services.html#cat-${c.id}"><span class="ico">${c.icon}</span>${esc(c.name)}</a>`).join("");
+    document.getElementById("catalog").innerHTML = p.categories.map((c) => {
+        const items = p.catalog.filter((x) => x.category === c.id);
+        return `<div class="svc-group" id="cat-${c.id}" style="scroll-margin-top:100px">
+            <h3><span style="color:var(--gold)">${c.icon}</span>${esc(c.name)}</h3>
+            <div class="menu-grid">${items.map((x) => {
+                const o = offered[x.id];
+                const price = !o ? "" : o.free ? "Free" : o.min === o.max ? `$${o.min}` : `$${o.min}–$${o.max}`;
+                return `<article class="menu-item">
+                    <h3>${esc(x.name)}</h3>
+                    <div class="price"><small>${o ? "near you" : "coming soon"}</small>${price || "–"}</div>
+                    <p>${esc(x.description)}</p>
+                    <div class="tags"><span class="tag">about ${Salon.durationLabel(x.duration)}</span>${o ? `<span class="tag gold">${o.salons.length} salon${o.salons.length > 1 ? "s" : ""}</span>` : ""}</div>
+                    ${o ? `<a class="book-link" href="index.html?service=${encodeURIComponent(x.id)}#find">Find ${esc((x.short || x.name).toLowerCase())} near you →</a>` : ""}
+                </article>`;
+            }).join("")}</div></div>`;
+    }).join("");
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+});
+</script>
+</body>
+</html>
